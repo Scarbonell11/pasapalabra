@@ -1,0 +1,112 @@
+✅ Objetivo
+Aplicación web en español tipo Pasapalabra, para dos jugadores, con preguntas fijas por letra. Es dirigida por un conductor, con cronómetro que se detiene automáticamente al fallar o pasar, y solo se reanuda manualmente por el conductor. El rosco usa tres colores: correcto, incorrecto y pasado.
+
+📋 Requisitos Actualizados
+🎮 Funcionalidad del juego
+Círculo de 27 letras (rosco).
+
+Cada letra tiene una pregunta cuya respuesta comienza con esa letra.
+
+Dos jugadores se alternan:
+
+✅ Respuesta correcta → sigue jugando.
+
+❌ Respuesta incorrecta → turno del otro.
+
+🔁 “Pasapalabra” → turno del otro.
+
+Cronómetro:
+
+Comienza con el primer turno.
+
+Se detiene automáticamente cuando el jugador falla o pasa.
+
+Solo el conductor puede reanudarlo manualmente (botón “Continuar”).
+
+Se puede pasar letras sin límite.
+
+El juego finaliza cuando todas las letras han sido respondidas (bien o mal).
+
+Se muestra puntaje final.
+
+🧩 Comportamiento visual del rosco
+Cada letra puede estar en uno de cuatro estados visuales:
+
+Estado	Color	Descripción
+No respondida	Azul	Inicial, aún no respondida
+Correcta	Verde	Respondida correctamente
+Incorrecta	Rojo	Respondida incorrectamente
+Pasada	Amarillo	El jugador dijo “pasapalabra”
+
+🖥️ Requisitos técnicos
+📦 Stack
+React.js + Vite (recomendado por modularidad y velocidad)
+
+JavaScript (puede ser puro si prefieres)
+
+Estilos: CSS Modules o Tailwind
+
+Almacenamiento: Solo local, sin backend
+
+Preguntas: Archivo JSON local editable
+
+🧱 Estructura sugerida (componentes)
+App: Raíz y lógica principal del juego
+
+Rosco: Círculo de letras interactivo
+
+PreguntaPanel: Muestra pregunta actual y permite ingresar respuesta
+
+Controles: Botones para enviar, pasar y continuar
+
+Cronometro: Componente del temporizador
+
+Turnos: Indicador de jugador activo
+
+Resumen: Pantalla de resultados al final
+
+📂 Estructura del archivo JSON
+json
+Copiar
+Editar
+[
+  {
+    "letra": "A",
+    "pregunta": "Con la A: Animal que vive en el agua.",
+    "respuesta": "Anguila"
+  },
+  ...
+]
+🧠 Lógica de flujo detallada
+El conductor inicia la partida.
+
+El rosco se carga desde JSON.
+
+Inicia Jugador 1, comienza cronómetro.
+
+El conductor lee la pregunta, el jugador responde.
+
+Según la respuesta:
+
+✅ Correcta: Letra verde, cronómetro sigue, misma persona.
+
+❌ Incorrecta: Letra roja, cronómetro se detiene, pasa el turno.
+
+🔁 Pasapalabra: Letra amarilla, cronómetro se detiene, pasa el turno.
+
+El conductor presiona "Continuar" para reanudar el tiempo y seguir con el siguiente jugador.
+
+Al terminar todas las letras, se muestra:
+
+Letras correctas por jugador
+
+Ganador (quien tenga más aciertos)
+
+💡 Recomendaciones adicionales
+Deshabilitar temporizador si no hay respuesta ingresada.
+
+Indicar visualmente cuándo el cronómetro está pausado.
+
+Usar setInterval en el temporizador y clearInterval() al pausarlo.
+
+Opción de reiniciar juego al finalizar.
